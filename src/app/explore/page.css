@@ -1,0 +1,223 @@
+
+/* Main page */
+.explore-page {
+  min-height: 100vh;
+  background-color: #17191e;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+/* Navigation - matches homepage */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid #30333a;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #b5b7bd;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* Explore heading */
+.explore-header {
+  padding: 100px 8% 65px;
+}
+
+.explore-label {
+  color: #a5a8b0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.explore-header h1 {
+  font-size: 48px;
+  margin-bottom: 25px;
+}
+
+.explore-header p:last-child {
+  color: #aeb1b9;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* Game section */
+.game-section {
+  padding: 20px 8% 80px;
+}
+
+.game-section h2 {
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+/* Game search */
+.game-search {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 35px;
+  max-width: 600px;
+}
+
+.game-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background-color: #22252c;
+  border: 1px solid #343740;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.game-search input:focus {
+  outline: 1px solid #9298a5;
+}
+
+.game-search button {
+  padding: 14px 24px;
+  background-color: #e5e7eb;
+  color: #17191e;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-search button:hover {
+  background-color: #ffffff;
+}
+
+/* Game cards */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.game-card {
+  overflow: hidden;
+  background-color: #22252c;
+  border: 1px solid #343740;
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+}
+
+.game-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.game-no-image {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aeb1b9;
+  background-color: #30333a;
+}
+
+.game-info {
+  padding: 18px;
+}
+
+.game-info h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.game-info p {
+  color: #aeb1b9;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.game-message {
+  color: #aeb1b9;
+  padding: 25px 0;
+}
+
+.game-error {
+  color: #ff8585;
+  padding: 20px 0;
+}
+
+.rawg-credit {
+  margin-top: 30px;
+  color: #aeb1b9;
+  font-size: 12px;
+}
+
+.rawg-credit a {
+  color: #ffffff;
+}
+
+/* Responsive layout */
+@media (max-width: 1000px) {
+  .game-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .explore-header {
+    padding: 80px 8% 50px;
+  }
+
+  .explore-header h1 {
+    font-size: 40px;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-search button {
+    padding: 14px 18px;
+  }
+}
