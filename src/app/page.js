@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import "./page.css";
+import LogoutButton from "./logoutButton";
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
           <Link href="/explore">Explore Games</Link>
           <Link href="/library">My Library</Link>
           <Link href="/wishlist">Wishlist</Link>
-          <Link href="/login">Login</Link>
+          <LogoutButton />
         </div>
       </nav>
 

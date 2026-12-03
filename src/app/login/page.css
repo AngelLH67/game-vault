@@ -1,0 +1,153 @@
+
+.login-page {
+  min-height: 100vh;
+  background: #17191e;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.login-page .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 8%;
+  background: #22252c;
+}
+
+.login-page .logo {
+  color: #f5f5f5;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-page .nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.login-page .nav-links a {
+  color: #c5c5c5;
+  text-decoration: none;
+}
+
+.login-page .nav-links a:hover {
+  color: white;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  background: #22252c;
+  border: 1px solid #343840;
+  border-radius: 12px;
+}
+
+.login-card h1 {
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.login-subtitle {
+  margin-bottom: 30px;
+  color: #a5a8b0;
+  line-height: 1.5;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.login-card input {
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #414550;
+  border-radius: 6px;
+  background: #17191e;
+  color: white;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  outline: 1px solid #a0a0a0;
+}
+
+.login-card button {
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #e0e0e0;
+  color: #17191e;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: white;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  color: #ff7777;
+  font-size: 14px;
+}
+
+.login-success {
+  color: #83d69a;
+  font-size: 14px;
+}
+
+.signup-link {
+  margin-top: 25px;
+  text-align: center;
+  color: #a5a8b0;
+  font-size: 14px;
+}
+
+.signup-link a {
+  color: #f5f5f5;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .login-page .navbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .login-page .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+}

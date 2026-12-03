@@ -6,7 +6,6 @@ export async function POST(request) {
   try {
     const { email, password } = await request.json();
 
-    // Check that both fields are provided
     if (!email || !password) {
       return NextResponse.json(
         { error: "Please enter your email and password." },
@@ -14,7 +13,7 @@ export async function POST(request) {
       );
     }
 
-    // Find the user by email
+    // Find the account
     const result = await pool.query(
       "SELECT id, username, email, password FROM users WHERE email = $1",
       [email]
@@ -29,7 +28,7 @@ export async function POST(request) {
 
     const user = result.rows[0];
 
-    // Check whether the password matches
+    // Check the password
     if (user.password !== password) {
       return NextResponse.json(
         { error: "Invalid email or password." },
@@ -37,8 +36,8 @@ export async function POST(request) {
       );
     }
 
-    // Successful login
-    return NextResponse.json({
+    // Remember that the demo user is logged in
+    const response = NextResponse.json({
       message: "Login successful!",
       user: {
         id: user.id,
@@ -46,6 +45,16 @@ export async function POST(request) {
         email: user.email,
       },
     });
+
+    response.cookies.set("gv_logged_in", "true", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24,
+    });
+
+    return response;
 
   } catch (error) {
     console.error("Login error:", error);
