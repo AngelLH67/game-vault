@@ -2,23 +2,12 @@
 import Link from "next/link";
 import "./page.css";
 import LogoutButton from "./logoutButton";
+import Navbar from "./Navbar";
 
 export default function Home() {
   return (
     <main className="home-page">
-      <nav className="navbar">
-        <Link href="/" className="logo">
-          GameVault
-        </Link>
-
-        <div className="nav-links">
-          <Link href="/">Home</Link>
-          <Link href="/explore">Explore Games</Link>
-          <Link href="/library">My Library</Link>
-          <Link href="/wishlist">Wishlist</Link>
-          <LogoutButton />
-        </div>
-      </nav>
+      <Navbar />
 
       <section className="hero">
 

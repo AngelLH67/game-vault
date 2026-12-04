@@ -2,14 +2,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import "./page.css";
+import Navbar from "../Navbar";
 
 export default function Explore() {
   const [games, setGames] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [addingGameId, setAddingGameId] = useState(null);
+  const [addedGames, setAddedGames] = useState([]);
+  const [gameMessages, setGameMessages] = useState({});
 
   async function loadGames(searchTerm = "") {
     try {
@@ -43,21 +46,49 @@ export default function Explore() {
     loadGames(search);
   }
 
+  async function handleAddToLibrary(game) {
+    try {
+      setAddingGameId(game.id);
+
+      const response = await fetch("/api/library", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rawg_id: game.id,
+          name: game.name,
+          background_image: game.background_image,
+          released: game.released,
+          rating: game.rating,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to add game.");
+      }
+
+      setAddedGames((previousGames) => [...previousGames, game.id]);
+
+      setGameMessages((previousMessages) => ({
+        ...previousMessages,
+        [game.id]: "Added to your library!",
+      }));
+    } catch (err) {
+      setGameMessages((previousMessages) => ({
+        ...previousMessages,
+        [game.id]: err.message,
+      }));
+    } finally {
+      setAddingGameId(null);
+    }
+  }
+
   return (
     <main className="explore-page">
-      <nav className="navbar">
-        <Link href="/" className="logo">
-          GameVault
-        </Link>
-
-        <div className="nav-links">
-          <Link href="/">Home</Link>
-          <Link href="/explore">Explore Games</Link>
-          <Link href="/library">My Library</Link>
-          <Link href="/wishlist">Wishlist</Link>
-          <Link href="/login">Login</Link>
-        </div>
-      </nav>
+      <Navbar />
 
       <section className="explore-header">
         <p className="explore-label">DISCOVER YOUR NEXT GAME</p>
@@ -106,6 +137,28 @@ export default function Explore() {
                 <h3>{game.name}</h3>
                 <p>Released: {game.released || "Unknown"}</p>
                 <p>Rating: {game.rating || "Not rated"}</p>
+
+                <button
+                  type="button"
+                  className="add-library-button"
+                  onClick={() => handleAddToLibrary(game)}
+                  disabled={
+                    addingGameId === game.id ||
+                    addedGames.includes(game.id)
+                  }
+                >
+                  {addingGameId === game.id
+                    ? "Adding..."
+                    : addedGames.includes(game.id)
+                      ? "Added to Library"
+                      : "Add to Library"}
+                </button>
+
+                {gameMessages[game.id] && (
+                  <p className="library-message">
+                    {gameMessages[game.id]}
+                  </p>
+                )}
               </div>
             </div>
           ))}

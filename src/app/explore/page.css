@@ -221,3 +221,35 @@
     padding: 14px 18px;
   }
 }
+
+
+.add-library-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px;
+  background: #526654;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-library-button:hover {
+  background: #415443;
+}
+
+.add-library-button:disabled {
+  background: #3c493e;
+  color: #c5d0c5;
+  cursor: not-allowed;
+}
+
+.library-message {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #a5c9a8;
+}
+
