@@ -253,3 +253,27 @@
   color: #a5c9a8;
 }
 
+
+.wishlist-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  background: #343b4a;
+  color: #ffffff;
+  border: 1px solid #515b70;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wishlist-button:hover {
+  background: #465168;
+}
+
+.wishlist-button:disabled {
+  background: #303541;
+  color: #a5a8b0;
+  cursor: not-allowed;
+}

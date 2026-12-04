@@ -143,3 +143,13 @@
   color: #d0bebe;
   cursor: not-allowed;
 }
+
+.library-card-info label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.library-card-info select {
+  margin-bottom: 10px;
+}

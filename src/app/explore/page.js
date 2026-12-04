@@ -10,9 +10,16 @@ export default function Explore() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // Library states
   const [addingGameId, setAddingGameId] = useState(null);
   const [addedGames, setAddedGames] = useState([]);
   const [gameMessages, setGameMessages] = useState({});
+
+  // Wishlist states
+  const [addingWishlistGameId, setAddingWishlistGameId] = useState(null);
+  const [wishlistedGames, setWishlistedGames] = useState([]);
+  const [wishlistMessages, setWishlistMessages] = useState({});
 
   async function loadGames(searchTerm = "") {
     try {
@@ -46,6 +53,7 @@ export default function Explore() {
     loadGames(search);
   }
 
+  // Add game to Library
   async function handleAddToLibrary(game) {
     try {
       setAddingGameId(game.id);
@@ -70,7 +78,10 @@ export default function Explore() {
         throw new Error(data.error || "Unable to add game.");
       }
 
-      setAddedGames((previousGames) => [...previousGames, game.id]);
+      setAddedGames((previousGames) => [
+        ...previousGames,
+        game.id,
+      ]);
 
       setGameMessages((previousMessages) => ({
         ...previousMessages,
@@ -83,6 +94,50 @@ export default function Explore() {
       }));
     } finally {
       setAddingGameId(null);
+    }
+  }
+
+  // Add game to Wishlist
+  async function handleAddToWishlist(game) {
+    try {
+      setAddingWishlistGameId(game.id);
+
+      const response = await fetch("/api/wishlist", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rawg_id: game.id,
+          name: game.name,
+          background_image: game.background_image,
+          released: game.released,
+          rating: game.rating,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to add game to wishlist.");
+      }
+
+      setWishlistedGames((previousGames) => [
+        ...previousGames,
+        game.id,
+      ]);
+
+      setWishlistMessages((previousMessages) => ({
+        ...previousMessages,
+        [game.id]: "Added to your wishlist!",
+      }));
+    } catch (err) {
+      setWishlistMessages((previousMessages) => ({
+        ...previousMessages,
+        [game.id]: err.message,
+      }));
+    } finally {
+      setAddingWishlistGameId(null);
     }
   }
 
@@ -118,7 +173,9 @@ export default function Explore() {
         {error && <p className="game-error">{error}</p>}
 
         {!loading && !error && games.length === 0 && (
-          <p className="game-message">No games found. Try another search.</p>
+          <p className="game-message">
+            No games found. Try another search.
+          </p>
         )}
 
         <div className="game-grid">
@@ -130,7 +187,9 @@ export default function Explore() {
                   alt={`${game.name} cover`}
                 />
               ) : (
-                <div className="game-no-image">No image available</div>
+                <div className="game-no-image">
+                  No image available
+                </div>
               )}
 
               <div className="game-info">
@@ -157,6 +216,28 @@ export default function Explore() {
                 {gameMessages[game.id] && (
                   <p className="library-message">
                     {gameMessages[game.id]}
+                  </p>
+                )}
+
+                <button
+                  type="button"
+                  className="wishlist-button"
+                  onClick={() => handleAddToWishlist(game)}
+                  disabled={
+                    addingWishlistGameId === game.id ||
+                    wishlistedGames.includes(game.id)
+                  }
+                >
+                  {addingWishlistGameId === game.id
+                    ? "Adding..."
+                    : wishlistedGames.includes(game.id)
+                      ? "Added to Wishlist"
+                      : "Add to Wishlist"}
+                </button>
+
+                {wishlistMessages[game.id] && (
+                  <p className="library-message">
+                    {wishlistMessages[game.id]}
                   </p>
                 )}
               </div>

@@ -12,6 +12,7 @@ export default function Library() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [removingGameId, setRemovingGameId] = useState(null);
+  const [updatingGameId, setUpdatingGameId] = useState(null);
   const [checkingLogin, setCheckingLogin] = useState(true);
   const router = useRouter();
 
@@ -57,6 +58,39 @@ export default function Library() {
     fetchLibrary();
   }, [checkingLogin]);
 
+  // Update a game's status
+  async function handleUpdateStatus(id, status) {
+    try {
+      setUpdatingGameId(id);
+      setError("");
+
+      const response = await fetch("/api/library", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id, status }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to update game status.");
+      }
+
+      setGames((previousGames) =>
+        previousGames.map((game) =>
+          game.id === id ? { ...game, status: data.game.status } : game
+        )
+      );
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setUpdatingGameId(null);
+    }
+  }
+
+  // Remove a game from the library
   async function handleRemoveGame(id) {
     try {
       setRemovingGameId(id);
@@ -133,6 +167,27 @@ export default function Library() {
                 </p>
 
                 <p>Rating: {game.rating ?? "Not rated"}</p>
+
+                <label htmlFor={`status-${game.id}`}>
+                  Play Status:
+                </label>
+
+                <select
+                  id={`status-${game.id}`}
+                  value={game.status || "Backlog"}
+                  onChange={(event) =>
+                    handleUpdateStatus(game.id, event.target.value)
+                  }
+                  disabled={updatingGameId === game.id}
+                >
+                  <option value="Backlog">Backlog</option>
+                  <option value="Playing">Playing</option>
+                  <option value="Completed">Completed</option>
+                </select>
+
+                {updatingGameId === game.id && (
+                  <p>Updating status...</p>
+                )}
 
                 <button
                   className="remove-library-button"
