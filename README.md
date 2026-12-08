@@ -1,6 +1,6 @@
 # GameVault
 
-It is a video game discovery and collection management application. Users can explore and search for video games, create an account, manage a personal game library, track their playing progress, and maintain a wishlist.
+GameVault is a video game discovery and collection management application. Users can explore and search for video games, create an account, manage a personal game library, track their playing progress, and maintain a wishlist.
 
 ## Setup Instructions
 
