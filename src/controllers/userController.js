@@ -85,6 +85,15 @@ export async function loginUser(request) {
             maxAge: 60 * 60 * 24,
         });
 
+        // Store the ID of the logged-in user
+        response.cookies.set("gv_user_id", String(user.id), {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: 60 * 60 * 24,
+        });
+
         return response;
     } catch (error) {
         console.error("Login error:", error);
@@ -96,7 +105,6 @@ export async function loginUser(request) {
     }
 }
 
-
 // POST: Log out the current user
 export async function logoutUser() {
     const response = NextResponse.json({
@@ -104,6 +112,14 @@ export async function logoutUser() {
     });
 
     response.cookies.set("gv_logged_in", "", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+        maxAge: 0,
+    });
+
+    response.cookies.set("gv_user_id", "", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",

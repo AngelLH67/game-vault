@@ -1,51 +1,67 @@
 # GameVault
 
-GameVault is a full-stack game discovery and collection management application built with Next.js. Users can explore games, create an account, manage their personal game library, and maintain a wishlist.
+It is a video game discovery and collection management application. Users can explore and search for video games, create an account, manage a personal game library, track their playing progress, and maintain a wishlist.
 
 ## Setup Instructions
 
-1. Clone the repository.
-2. Install the project dependencies:
+1. Clone the repository:
+   ```bash
+   git clone
+   ```
 
+2. Navigate to the project:
+   ```bash
+   cd game-vault
+   ```
+
+3. Install dependencies:
    ```bash
    npm install
    ```
 
-3. Create a `.env.local` file in the project root and add the following environment variables:
-
+4. Create a `.env.local` file in the project folder and add:
    ```env
-   DATABASE_URL=your_neon_database_url
+   DATABASE_URL=your_neon_database_connection_string
    RAWG_API_KEY=your_rawg_api_key
    ```
 
-4. Start the development server:
+5. Make sure your Neon PostgreSQL database has the required `users`, `library_games`, and `wishlist_games` tables.
 
+6. Start the application:
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+7. Open http://localhost:3000 in your browser.
 
 ## Deployed Application
 
-**Hosting Platform:** Render
-
-**Live Application URL:** https://game-vault-9xj7.onrender.com
+**Live URL:** https://game-vault-9xj7.onrender.com/
 
 ## Reflection
 
+
 ### Design Choices
 
-I chose Next.js because it allows me to build both the frontend and backend within one framework. I used the App Router and organized the backend into routes, controllers, and models to keep the code organized and easier to maintain. I chose PostgreSQL through Neon for the database because it provides a structured way to store user accounts, game library information, and wishlist data.
+I chose Next.js and React because they allowed me to build the frontend and backend within one project. I organized the backend using Routes, Controllers, and Models to keep API requests, application logic, and database operations separate. I chose PostgreSQL to store user accounts, library games, and wishlist games in organized tables. I also used the RAWG API to retrieve video game information.
 
 ### Challenges
 
-One challenge was connecting the frontend, backend API routes, and PostgreSQL database. I addressed this by organizing database operations into models and handling requests through controllers and API routes. Another challenge was implementing authentication and integrating the RAWG API to retrieve game information. I also had to configure environment variables and deployment settings to get the application running on Render.
+One challenge was connecting the application to the Neon PostgreSQL database and making sure information was saved and retrieved correctly. I solved this by creating API routes to communicate with the database and organizing database operations into separate model files.
+
+Another challenge was implementing login, logout, and user registration. I used API routes and cookies to manage basic authentication. I also had to troubleshoot CRUD operations to make sure users could add, update, and remove games successfully.
+
+A further challenge was making sure each user had their own Library and Wishlist. Initially, games were not separated by account, so I had to update the database tables to associate each game with a user ID. I also modified the models and controllers to retrieve and manage games based on the currently logged-in user.
 
 ### Learning Outcomes
 
-Through this project, I learned how to develop a full-stack application using Next.js, create and test REST API endpoints, connect an application to a PostgreSQL database, organize backend code, implement basic authentication, and deploy a web application using Render. I also gained experience working with an external API.
+I learned how to build a full-stack application using Next.js, React, and PostgreSQL. I gained experience creating API routes, implementing CRUD operations, integrating a third-party API, and organizing backend code using Routes, Controllers, and Models. I also learned how to use GitHub for version control and deploy an application using Render.
 
 ### Future Work
 
-With more time, I would improve authentication security, make sure each user's library and wishlist are fully separated, add more game filtering and sorting options, and improve the overall user interface.
+With more time, I would improve GameVault by:
+- Adding password hashing and stronger authentication.
+- Adding individual game detail pages.
+- Improving game filtering and sorting.
+- Allowing users to rate and review games.
+- Improving the mobile layout.
